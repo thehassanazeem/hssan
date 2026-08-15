@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hassan Azeem — Player Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161c;
+    --panel:#1c1f29;
+    --panel-2:#242836;
+    --lime:#c6ff3d;
+    --pink:#ff3e7f;
+    --amber:#ffb627;
+    --cloud:#f2f3f5;
+    --muted:#9aa0ae;
+    --line:rgba(242,243,245,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cloud);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(198,255,61,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(255,62,127,0.08), transparent 45%);
+  }
+  .display{font-family:'Teko', sans-serif; letter-spacing:0.02em; text-transform:uppercase;}
+  .hud-label{font-family:'Rajdhani',sans-serif; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; font-size:0.72rem; color:var(--muted);}
+
+  /* ---------- top HUD bar ---------- */
+  .hud{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 5vw;
+    background:rgba(20,22,28,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hud-id{display:flex; align-items:center; gap:10px;}
+  .hud-tag{
+    width:34px; height:34px; border-radius:8px;
+    background:linear-gradient(135deg, var(--lime), var(--amber));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Teko',sans-serif; font-weight:700; font-size:1.3rem; color:#14161c;
+  }
+  .hud-id span.name{font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:0.05em;}
+  .hud-nav{display:flex; gap:28px;}
+  .hud-nav a{color:var(--muted); text-decoration:none; font-family:'Rajdhani',sans-serif; font-weight:600; letter-spacing:0.1em; font-size:0.85rem; text-transform:uppercase; transition:color .2s;}
+  .hud-nav a:hover, .hud-nav a:focus-visible{color:var(--lime);}
+
+  section{padding:110px 5vw 70px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:90px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+    width:fit-content; margin-bottom:26px;
+    background:var(--panel);
+  }
+  .eyebrow .dot{width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px var(--lime); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .hero h1{
+    font-size:clamp(3.5rem, 11vw, 9rem);
+    line-height:0.86;
+    font-weight:700;
+  }
+  .hero h1 .accent{color:var(--lime); -webkit-text-stroke:1px var(--lime);}
+  .hero-sub{
+    max-width:520px; margin-top:24px; color:var(--muted); font-size:1.05rem; line-height:1.6;
+  }
+  .hero-stats{
+    display:flex; gap:14px; margin-top:44px; flex-wrap:wrap;
+  }
+  .stat-chip{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:14px 20px; min-width:130px;
+  }
+  .stat-chip .num{font-family:'Teko',sans-serif; font-size:2.1rem; font-weight:700; color:var(--amber); line-height:1;}
+  .stat-chip .lbl{font-family:'Rajdhani',sans-serif; font-size:0.72rem; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; margin-top:4px;}
+
+  .scroll-cue{
+    position:absolute; bottom:28px; left:5vw;
+    font-family:'Rajdhani',sans-serif; letter-spacing:0.2em; font-size:0.75rem; color:var(--muted); text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .bar{width:1px; height:34px; background:linear-gradient(var(--lime), transparent); animation:drop 1.6s infinite;}
+  @keyframes drop{0%{transform:scaleY(0); transform-origin:top;}50%{transform:scaleY(1); transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  /* ---------- section heading ---------- */
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:46px;}
+  .sec-head .idx{font-family:'Teko',sans-serif; font-size:1.4rem; color:var(--pink); font-weight:600;}
+  .sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem); font-weight:700;}
+  .sec-head .rule{flex:1; height:1px; background:var(--line); margin-left:6px;}
+
+  /* ---------- bio / about ---------- */
+  .bio-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:start;}
+  .bio-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:32px;
+  }
+  .bio-card p{color:var(--muted); line-height:1.75; font-size:1.02rem;}
+  .bio-card p + p{margin-top:14px;}
+  .bio-card b{color:var(--cloud);}
+
+  .id-panel{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  }
+  .id-panel .id-top{
+    background:linear-gradient(120deg, rgba(198,255,61,0.14), rgba(255,62,127,0.1));
+    padding:22px 24px; border-bottom:1px solid var(--line);
+  }
+  .id-avatar{
+    width:64px; height:64px; border-radius:12px;
+    background:linear-gradient(135deg, var(--lime), var(--pink));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Teko',sans-serif; font-size:1.9rem; font-weight:700; color:#14161c;
+    margin-bottom:14px;
+  }
+  .id-top .role{font-family:'Rajdhani',sans-serif; letter-spacing:0.1em; font-size:0.72rem; color:var(--muted); text-transform:uppercase;}
+  .id-top h3{font-size:1.6rem; margin-top:4px;}
+  .id-rows{padding:18px 24px;}
+  .id-row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px dashed var(--line); font-family:'Rajdhani',sans-serif;}
+  .id-row:last-child{border-bottom:none;}
+  .id-row .k{color:var(--muted); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; font-size:0.78rem;}
+  .id-row .v{font-weight:600;}
+
+  /* ---------- side missions / hobbies ---------- */
+  .mission-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .mission-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px;
+    transition:transform .25s, border-color .25s;
+  }
+  .mission-card:hover{transform:translateY(-6px); border-color:var(--lime);}
+  .mission-card .icon{font-size:1.9rem;}
+  .mission-card h3{font-family:'Rajdhani',sans-serif; font-size:1.15rem; margin-top:14px; letter-spacing:0.02em;}
+  .mission-card p{color:var(--muted); font-size:0.92rem; margin-top:8px; line-height:1.6;}
+  .stars{margin-top:16px; display:flex; gap:5px;}
+  .stars span{width:16px; height:16px; clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); background:var(--line);}
+  .stars span.on{background:var(--amber);}
+
+  /* ---------- gta showcase strip ---------- */
+  .gta-strip{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:34px; display:flex; align-items:center; gap:36px; flex-wrap:wrap;
+  }
+  .gta-strip .big-tag{
+    font-family:'Teko',sans-serif; font-size:3.4rem; color:var(--lime); line-height:1; font-weight:700;
+  }
+  .gta-strip .txt{flex:1; min-width:240px; color:var(--muted); line-height:1.7;}
+  .gta-strip .txt b{color:var(--cloud);}
+  .wanted{display:flex; gap:6px;}
+  .wanted .star{
+    width:30px; height:30px; clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    background:var(--amber);
+    animation:flicker 1.4s infinite alternate;
+  }
+  .wanted .star:nth-child(2){animation-delay:.1s;}
+  .wanted .star:nth-child(3){animation-delay:.2s;}
+  @keyframes flicker{from{opacity:1;}to{opacity:.55;}}
+
+  /* ---------- footer / contact ---------- */
+  .contact-card{
+    background:linear-gradient(135deg, rgba(198,255,61,0.08), rgba(255,62,127,0.06));
+    border:1px solid var(--line); border-radius:20px; padding:50px; text-align:center;
+  }
+  .contact-card h2{font-size:clamp(2rem,5vw,3rem); margin-bottom:14px;}
+  .contact-card p{color:var(--muted); max-width:460px; margin:0 auto 26px;}
+  .email-btn{
+    display:inline-block; padding:14px 30px; border-radius:999px;
+    background:var(--lime); color:#14161c; font-family:'Rajdhani',sans-serif; font-weight:700;
+    letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; font-size:0.9rem;
+    transition:transform .2s;
+  }
+  .email-btn:hover, .email-btn:focus-visible{transform:translateY(-3px);}
+  footer{text-align:center; padding:34px 5vw 40px; color:var(--muted); font-family:'Rajdhani',sans-serif; letter-spacing:0.08em; font-size:0.78rem; text-transform:uppercase;}
+
+  @media(max-width:860px){
+    .hud-nav{display:none;}
+    .bio-grid{grid-template-columns:1fr;}
+    .mission-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:560px){
+    .mission-grid{grid-template-columns:1fr;}
+    section{padding:90px 6vw 50px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="hud">
+    <div class="hud-id">
+      <div class="hud-tag">HA</div>
+      <span class="name">HASSAN AZEEM</span>
+    </div>
+    <nav class="hud-nav">
+      <a href="#about">Bio</a>
+      <a href="#missions">Interests</a>
+      <a href="#gta">Favourite Game</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span><span class="hud-label">Player status: online</span></div>
+    <h1>HASSAN<br><span class="accent">AZEEM</span></h1>
+    <p class="hero-sub">Grade 7 student at Masoomeen School. Building my own corner of the internet, one level at a time.</p>
+    <div class="hero-stats">
+      <div class="stat-chip"><div class="num">7th</div><div class="lbl">Class</div></div>
+      <div class="stat-chip"><div class="num">GTA V</div><div class="lbl">Top Game</div></div>
+      <div class="stat-chip"><div class="num">01</div><div class="lbl">Player Profile</div></div>
+    </div>
+    <div class="scroll-cue"><div class="bar"></div>Scroll</div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><span class="idx">01</span><h2>Character Bio</h2><span class="rule"></span></div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <p><b>Hi, I'm Hassan.</b> I'm in 7th class at Masoomeen School, and this is my own personal website where I share a bit about myself and what I'm into.</p>
+        <p>Outside of school, I spend a lot of my free time gaming — <b>GTA 5</b> is my favourite, I like exploring the open world and trying out different missions.</p>
+        <p>This site is still growing, just like me — new sections will get added as I pick up new hobbies and skills!</p>
+      </div>
+      <div class="id-panel">
+        <div class="id-top">
+          <div class="id-avatar">HA</div>
+          <div class="role">Player ID</div>
+          <h3>Hassan Azeem</h3>
+        </div>
+        <div class="id-rows">
+          <div class="id-row"><span class="k">School</span><span class="v">Masoomeen School</span></div>
+          <div class="id-row"><span class="k">Grade</span><span class="v">7th Class</span></div>
+          <div class="id-row"><span class="k">Favourite Game</span><span class="v">GTA 5</span></div>
+          <div class="id-row"><span class="k">Status</span><span class="v">Leveling Up</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="missions">
+    <div class="sec-head"><span class="idx">02</span><h2>Side Missions</h2><span class="rule"></span></div>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="icon">🎮</div>
+        <h3>Gaming</h3>
+        <p>Playing GTA 5 and exploring open-world games in my free time.</p>
+        <div class="stars"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      </div>
+      <div class="mission-card">
+        <div class="icon">📚</div>
+        <h3>School</h3>
+        <p>Keeping up with 7th class studies at Masoomeen School.</p>
+        <div class="stars"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      </div>
+      <div class="mission-card">
+        <div class="icon">🚀</div>
+        <h3>Exploring</h3>
+        <p>Always curious to learn new things and try out new hobbies.</p>
+        <div class="stars"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gta">
+    <div class="sec-head"><span class="idx">03</span><h2>Favourite Game</h2><span class="rule"></span></div>
+    <div class="gta-strip">
+      <div class="big-tag">GTA V</div>
+      <div class="txt">My all-time favourite game to play is <b>Grand Theft Auto 5</b> — I love the open world, the vehicles, and finishing missions. It's basically my top pick whenever I get free time.</div>
+      <div class="wanted"><div class="star"></div><div class="star"></div><div class="star"></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="idx">04</span><h2>Get In Touch</h2><span class="rule"></span></div>
+    <div class="contact-card">
+      <h2>Let's Connect</h2>
+      <p>Want to say hi or talk about games? Feel free to reach out by email.</p>
+      <a class="email-btn" href="mailto:hello@example.com">Send an Email</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Hassan Azeem — 7th Class, Masoomeen School</footer>
+
+</body>
+</html>
